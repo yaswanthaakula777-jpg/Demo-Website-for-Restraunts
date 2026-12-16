@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 12% 10%, rgba(249, 115, 22, 0.14), transparent 34%),
+      radial-gradient(circle at 88% 15%, rgba(212, 175, 55, 0.12), transparent 32%),
+      radial-gradient(circle at 50% 90%, rgba(234, 88, 12, 0.08), transparent 40%),
+      #0d0d10;
+    color: #f7f1e5;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #111115;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.3);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(249, 115, 22, 0.55);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/[0.045] backdrop-blur-xl border border-white/[0.1] shadow-glass rounded-2xl transition-all duration-200;
+  }
+
+  .glass-panel-strong {
+    @apply bg-[#16161C]/85 backdrop-blur-2xl border border-amber-200/15 shadow-glass rounded-2xl transition-all duration-200;
+  }
+
+  .glass-card-hover {
+    @apply transition-all duration-200 hover:bg-white/[0.075] hover:border-amber-300/30;
+  }
+
+  .gold-gradient-text {
+    @apply bg-gradient-to-r from-[#F5D67B] via-[#F97316] to-[#E5B94C] bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-semibold text-charcoal-950 bg-gradient-to-r from-[#F5D67B] via-[#F59E0B] to-[#F97316] shadow-glow transition-all duration-200 hover:brightness-110 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-glass {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-medium text-cream-100 bg-white/[0.06] border border-white/15 backdrop-blur-md transition-all duration-200 hover:bg-white/[0.12] hover:border-amber-300/35 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .input-glass {
+    @apply w-full rounded-xl bg-charcoal-900/80 border border-white/15 px-4 py-2.5 text-sm text-cream-100 placeholder:text-cream-300/45 focus:outline-none focus:border-amber-400/70 focus:ring-2 focus:ring-amber-400/20 transition;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-card {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #d4d4d8 !important;
+    box-shadow: none !important;
+  }
+}
