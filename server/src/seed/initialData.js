@@ -4,9 +4,9 @@ import {
   INITIAL_MENU_ITEMS,
   INITIAL_NOTIFICATIONS,
   INITIAL_ORDERS,
-  INITIAL_SETTINGS,
   INITIAL_TABLES,
-} from '../../../src/data/demoData.js';
+  getInitialSettings,
+} from './seedData.js';
 
 export function buildSeedPayload() {
   return {
@@ -26,6 +26,6 @@ export function buildSeedPayload() {
     bills: INITIAL_BILLS,
     customers: INITIAL_CUSTOMERS,
     notifications: INITIAL_NOTIFICATIONS,
-    settings: { key: 'default', ...INITIAL_SETTINGS },
+    settings: { key: 'default', ...getInitialSettings() },
   };
 }
