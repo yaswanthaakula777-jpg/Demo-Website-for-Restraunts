@@ -178,32 +178,6 @@ export function RestaurantProvider({ children }) {
   }, [managerSession?.username, setManagerSession]);
 
   useEffect(() => {
-    const envGps = getFrontendEnvGpsConfig();
-    const currentLat = Number(settings?.restaurantLat);
-    const currentLng = Number(settings?.restaurantLng);
-    const currentRadius = Number(settings?.allowedRadiusMeters);
-    const isStaleCoords =
-      (currentLat !== envGps.restaurantLat || currentLng !== envGps.restaurantLng) &&
-      ((currentLat === 12.971599 && currentLng === 77.641235) ||
-        (currentLat === 16.4941 && currentLng === 80.4982) ||
-        (currentLat === 16.54892 && currentLng === 80.6496) ||
-        (currentLat === 16.5062 && currentLng === 80.648));
-    const isStaleRadius =
-      currentRadius !== envGps.allowedRadiusMeters &&
-      ([50, 100, 700, 20000, 30000].includes(currentRadius) || currentRadius > 1000000);
-
-    if (isStaleCoords || isStaleRadius) {
-      setSettings((prev) => ({
-        ...prev,
-        restaurantLat: envGps.restaurantLat,
-        restaurantLng: envGps.restaurantLng,
-        allowedRadiusMeters: envGps.allowedRadiusMeters,
-        gpsGeofenceEnabled: envGps.gpsGeofenceEnabled,
-      }));
-    }
-  }, [settings?.restaurantLat, settings?.restaurantLng, settings?.allowedRadiusMeters, setSettings]);
-
-  useEffect(() => {
     if (
       settings?.upiId === 'aurumbistro@okaxis' ||
       settings?.address === '42 Horizon Boulevard, Indiranagar, Bengaluru 560038'
@@ -211,7 +185,7 @@ export function RestaurantProvider({ children }) {
       setSettings((prev) => ({
         ...prev,
         merchantName: 'AAKULA YASWANTH',
-        upiId: '8886123253@ybl',
+        upiId: '7680820549@ybl',
         phone: '8886123253',
         address: 'Vijayawada',
       }));
@@ -961,7 +935,7 @@ export function RestaurantProvider({ children }) {
     } catch {
       return {
         merchantName: settings.merchantName || 'AAKULA YASWANTH',
-        merchantUpiId: settings.upiId || '8886123253@ybl',
+        merchantUpiId: settings.upiId || '7680820549@ybl',
         upiEnabled: settings.upiEnabled !== false,
         cashEnabled: settings.cashEnabled !== false,
         currencySymbol: settings.currencySymbol || '₹',
@@ -988,6 +962,16 @@ export function RestaurantProvider({ children }) {
       }
       await refreshFromServer(true);
       return data;
+    },
+    [refreshFromServer, setSettings]
+  );
+
+  const updateGpsSettings = useCallback(
+    async (payload) => {
+      const updated = await apiClient.put('/settings/gps', payload);
+      setSettings(updated);
+      await refreshFromServer(true);
+      return updated;
     },
     [refreshFromServer, setSettings]
   );
@@ -1183,6 +1167,7 @@ export function RestaurantProvider({ children }) {
     updateOrderStatus,
     fetchPaymentSettings,
     updatePaymentSettings,
+    updateGpsSettings,
     initiatePayment,
     submitPaymentReference,
     fetchPaymentStatus,

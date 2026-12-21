@@ -71,13 +71,20 @@ export async function ensureSeeded() {
       await Manager.create(DEFAULT_MANAGER);
       console.log('Default Manager account seeded in MongoDB.');
     }
-    // Sync MongoDB GPS geofence settings from .env / defaults on server boot
-    const gpsConfig = getEnvGpsConfig();
-    await Settings.updateOne(
-      { key: 'default' },
-      { $set: gpsConfig },
-      { upsert: true, setDefaultsOnInsert: true }
-    );
+    // Initialize MongoDB GPS geofence settings from .env / defaults only if not yet configured
+    const existingSettings = await Settings.findOne({ key: 'default' }).lean();
+    if (
+      !existingSettings ||
+      !Number.isFinite(Number(existingSettings.restaurantLat)) ||
+      !Number.isFinite(Number(existingSettings.restaurantLng))
+    ) {
+      const gpsConfig = getEnvGpsConfig();
+      await Settings.updateOne(
+        { key: 'default' },
+        { $set: gpsConfig },
+        { upsert: true, setDefaultsOnInsert: true }
+      );
+    }
     // Migrate legacy placeholder merchant details if still present
     await Settings.updateOne(
       {
@@ -90,7 +97,7 @@ export async function ensureSeeded() {
       {
         $set: {
           merchantName: 'AAKULA YASWANTH',
-          upiId: '8886123253@ybl',
+          upiId: '7680820549@ybl',
           phone: '8886123253',
           address: 'Vijayawada',
         },

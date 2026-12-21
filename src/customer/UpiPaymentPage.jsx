@@ -161,7 +161,7 @@ export function UpiPaymentPage() {
   const bill = paymentData?.bill || null;
   const paymentSettings = paymentData?.paymentSettings || {
     merchantName: settings.merchantName || 'AAKULA YASWANTH',
-    merchantUpiId: settings.upiId || '8886123253@ybl',
+    merchantUpiId: settings.upiId || '7680820549@ybl',
     upiEnabled: settings.upiEnabled !== false,
     cashEnabled: settings.cashEnabled !== false,
     currencySymbol: settings.currencySymbol || '₹',

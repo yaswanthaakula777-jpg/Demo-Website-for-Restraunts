@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { MapPin, Printer, QrCode, Search } from 'lucide-react';
 import { GlassCard } from '../components/GlassCard';
 import { QRCodeTile } from '../components/QRCodeTile';
@@ -96,9 +97,12 @@ export function QRCodeManagement() {
               <span>Each QR opens <code className="text-amber-200">/menu?table=ID</code></span>
             </span>
             {settings.gpsGeofenceEnabled !== false && (
-              <span className="inline-flex items-center gap-1 text-emerald-300">
+              <span className="inline-flex items-center gap-1.5 text-emerald-300">
                 <MapPin className="h-3.5 w-3.5" />
-                GPS Protected ({formatRadiusDisplay(settings.allowedRadiusMeters)})
+                {settings.gpsLocationName || 'Main Restaurant'} ({formatRadiusDisplay(settings.allowedRadiusMeters)})
+                <Link to="/manager/settings" className="text-amber-300 hover:underline ml-1">
+                  Customize
+                </Link>
               </span>
             )}
           </div>
