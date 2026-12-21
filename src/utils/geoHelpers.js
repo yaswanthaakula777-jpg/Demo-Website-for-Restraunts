@@ -3,7 +3,7 @@ const EARTH_RADIUS_METERS = 6371000;
 export const DEFAULT_GPS_CONFIG = {
   restaurantLat: 16.5507533,
   restaurantLng: 80.6548983,
-  allowedRadiusMeters: 100,
+  allowedRadiusMeters: 60000,
   gpsGeofenceEnabled: true,
 };
 
